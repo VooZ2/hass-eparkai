@@ -126,6 +126,7 @@ async def async_insert_statistics(hass: HomeAssistant, power_plant: dict, genera
         source=DOMAIN,
         statistic_id=statistic_id,
         unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        unit_class="energy",  # required since HA 2026.12 (same as upstream #13)
     )
 
     statistics = await _async_get_statistics(hass, statistic_id, power_plant, generation_data)
